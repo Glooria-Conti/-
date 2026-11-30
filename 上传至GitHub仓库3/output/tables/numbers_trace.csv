@@ -1,0 +1,15 @@
+﻿报告里的数字,数值,来源函数,来源文件,复算方法
+累计收益率（全样本）,155.40%,metrics.compute_metrics → 累计收益率,output/tables/metrics_summary.csv,daily_nav.csv 最后一行 nav − 1（nav 已扣佣金与滑点）
+年化收益率（全样本）,13.11%,metrics.annualized_return,output/tables/metrics_compare.csv,(1+累计收益率)^(252/区间收益数) − 1，几何年化，非算术均值×252
+年化波动率（全样本）,17.76%,metrics.annualized_vol,output/tables/metrics_compare.csv,"std(日收益, ddof=1) × √252"
+最大回撤（全样本）,-22.49%,metrics.max_drawdown,output/tables/metrics_compare.csv,min(nav / 历史最高 nav − 1)，基于日频净值而非月末
+夏普比率（全样本）,0.63,metrics.sharpe_ratio,output/tables/metrics_compare.csv,(年化收益率 − 2%) / 年化波动率；rf 取 2%，口径写在 config.RISK_FREE_RATE
+基准年化收益率,1.35%,metrics.annualized_return（传 bench_nav）,output/tables/metrics_compare.csv,000300.csv 首末收盘价算累计收益，再几何年化
+超额收益（年化）,11.76%,metrics.compute_metrics → 超额收益（年化）,output/tables/metrics_compare.csv,策略年化 − 基准年化（算术差，不是几何差）
+年化单边换手,10.02x,metrics.annualized_turnover,output/tables/metrics_summary.csv,Σ(成交额/当日总市值) × 252 / 交易日数 ÷ 2，双边的一半
+累计交易成本,"112,807.59 元",metrics.compute_metrics → 累计交易成本,output/tables/metrics_summary.csv,trades 表 commission 与 slippage_cost 两列逐笔求和
+样本内夏普（2018-2022）,0.68,metrics.segment_report,output/tables/metrics_segments.csv,"对 BacktestResult.slice('2018-01-01','2022-12-31') 重算指标"
+样本外夏普（2023-2025）,0.55,metrics.segment_report,output/tables/metrics_segments.csv,"对 BacktestResult.slice('2023-01-01','2025-11-30') 重算指标"
+原设计方案（MA20）样本内年化,2.46%,run_report.build_preset_comparison,output/tables/preset_compare.csv,用 presets.PRESETS['docs'] 重跑，样本内切片后算指标
+网格最优（MA120）样本内年化,13.67%,run_report.build_preset_comparison,output/tables/preset_compare.csv,用 presets.PRESETS['default'] 重跑；与 grid_in_sample.csv 对应行一致
+本次参数指纹,20-40-ma120-W-lam0,presets.fingerprint,output/tables/metrics.json,短窗-长窗-ma均线-调仓频率-lam，参数一改指纹就变

@@ -1,0 +1,24 @@
+# 核心依赖：只跑回测和画图，这三个就够了
+# 版本下限按本项目实际验证过的环境写，避免装到太老的 pandas 出兼容问题
+pandas>=2.0
+numpy>=1.24
+matplotlib>=3.7
+
+# 网页展示层（app.py）才需要。只跑回测、只写报告的话不用装。
+# Streamlit 内部会顺带装上 pyarrow / altair / protobuf 等一堆东西，
+# 装一次大概 100 MB，不急的话可以先跳过。
+streamlit>=1.30,<2.0
+
+# 网页「上传自己的数据」功能需要，用来在读 Excel 时解析单元格。
+# openpyxl 读 .xlsx（Office 与 WPS 默认都存这个），xlrd 读老式 .xls。
+# 只跑命令行回测的话用不到，但装上也不占多少空间（约 3 MB）。
+openpyxl>=3.1
+xlrd>=2.0
+
+# 可选依赖：只有 `python main.py refresh` 联网重新拉数据时才需要
+# data/clean/ 里已有清洗好的数据，回测不装 akshare 也能完整跑
+# akshare>=1.12
+
+# 可选依赖：测试也可以直接用 python 跑（见 tests/ 下的 __main__），
+# 装了 pytest 就能用 pytest 收集
+# pytest>=7.0
